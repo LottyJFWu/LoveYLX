@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>给小圆宝的一句话</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(90% 60% at 50% -10%, rgba(255,176,100,.18), rgba(6,19,31,0) 60%),
+      radial-gradient(70% 50% at 85% 100%, rgba(120,170,220,.14), rgba(6,19,31,0) 60%),
+      linear-gradient(180deg,#06131f 0%,#081a28 50%,#050f19 100%);
+    color:#eaf2f8;
+    font-family:"Songti SC","Noto Serif SC",STSong,serif;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
+  .card{
+    position:relative;
+    width:min(420px,88vw);
+    padding:clamp(34px,7vw,52px) clamp(24px,6vw,40px);
+    text-align:center;
+    border-radius:24px;
+    background:linear-gradient(160deg, rgba(255,238,214,.12), rgba(255,238,214,.04));
+    border:1px solid rgba(255,231,200,.22);
+    box-shadow:0 30px 70px -26px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.14);
+    animation:rise 1.2s cubic-bezier(.2,.7,.3,1) both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:none;}}
+  .to{
+    font-size:clamp(11px,3vw,13px);
+    letter-spacing:.5em;text-indent:.5em;
+    color:rgba(255,236,210,.7);
+  }
+  .heart{
+    margin:clamp(18px,4vw,26px) auto clamp(14px,3vw,20px);
+    font-size:clamp(26px,7vw,34px);
+    color:#ff8f9f;
+    animation:beat 1.6s ease-in-out infinite;
+  }
+  @keyframes beat{0%,100%{transform:scale(1);}12%{transform:scale(1.18);}24%{transform:scale(1);}36%{transform:scale(1.12);}48%{transform:scale(1);}}
+  .line{
+    font-size:clamp(16px,4.4vw,20px);
+    font-weight:400;
+    line-height:2.15;
+    letter-spacing:.1em;
+    color:rgba(240,248,255,.92);
+  }
+  .line + .line{margin-top:2px;}
+  .xmas{
+    margin-top:clamp(20px,5vw,28px);
+    font-size:clamp(12px,3.2vw,14px);
+    letter-spacing:.34em;text-indent:.34em;
+    color:rgba(240,201,135,.85);
+  }
+  .sign{
+    margin-top:clamp(16px,4vw,22px);
+    font-size:clamp(13px,3.4vw,15px);
+    letter-spacing:.2em;
+    color:rgba(232,242,250,.6);
+  }
+  .only{
+    margin-top:clamp(22px,5vw,30px);
+    font-size:clamp(10px,2.7vw,11px);
+    letter-spacing:.3em;text-indent:.3em;
+    color:rgba(200,225,240,.35);
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="card">
+  <div class="to"><span>TO 小圆宝</span></div>
+  <div class="heart"><span>❤</span></div>
+  <div class="line"><span>雪地里我抱了你很久，</span></div>
+  <div class="line"><span>往后的每个冬天，</span></div>
+  <div class="line"><span>都想这样抱着你。</span></div>
+  <div class="xmas"><span>MERRY CHRISTMAS 2026</span></div>
+  <div class="sign"><span>—— 小吴</span></div>
+  <div class="only"><span>这句话只给你一个人看</span></div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,d,f=[];
+  function rs(){d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+    f=[];var n=Math.min(140,Math.max(50,Math.round(W*H/12000)));
+    for(var i=0;i<n;i++){var t=Math.random();f.push({x:Math.random()*W,y:Math.random()*H,r:.6+t*2,vy:.2+t*.9,a:.2+t*.55,p:Math.random()*6.28,s:.006+Math.random()*.012});}
+  }
+  function tick(){x.clearRect(0,0,W,H);
+    for(var i=0;i<f.length;i++){var o=f[i];o.p+=o.s;o.y+=o.vy;o.x+=Math.sin(o.p)*.5;
+      if(o.y>H+6){o.y=-8;o.x=Math.random()*W;}
+      x.beginPath();x.fillStyle='rgba(255,255,255,'+o.a.toFixed(3)+')';x.arc(o.x,o.y,o.r,0,6.283);x.fill();}
+    requestAnimationFrame(tick);}
+  addEventListener('resize',rs);rs();tick();
+})();
+</script>
+</body>
+</html>
