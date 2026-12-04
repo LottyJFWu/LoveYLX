@@ -311,6 +311,34 @@
     .photo,.bokeh i,.qr-card::after{animation:none;}
     .reveal{opacity:1;transform:none;transition:none;}
   }
+
+  /* ===== 背景音乐开关 ===== */
+  .bgm-btn{
+    position:fixed;
+    right:clamp(14px,4vw,26px);
+    bottom:clamp(14px,4vw,26px);
+    z-index:9;
+    width:52px;height:52px;
+    border-radius:50%;
+    border:1px solid rgba(255,231,200,.35);
+    background:rgba(10,25,38,.55);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+    color:var(--gold-soft);
+    font-size:22px;line-height:1;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 26px -10px rgba(0,0,0,.8);
+    transition:transform .25s ease, background .25s ease;
+  }
+  .bgm-btn:hover{transform:scale(1.06);}
+  .bgm-btn .note{display:block;}
+  .bgm-btn.playing{background:rgba(255,183,99,.22);}
+  .bgm-btn.playing .note{animation:notespin 6s linear infinite;}
+  @keyframes notespin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  .bgm-btn .ring{position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(255,190,110,.5);opacity:0;}
+  .bgm-btn.playing .ring{animation:ringout 2.4s ease-out infinite;}
+  @keyframes ringout{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.35);opacity:0}}
 </style>
 </head>
 <body>
@@ -456,6 +484,27 @@
     els[j].style.transitionDelay = (j * 0.08) + 's';
     io.observe(els[j]);
   }
+})();
+</script>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
+<button class="bgm-btn" id="bgmBtn" type="button" aria-label="播放圣诞音乐"><span class="ring"></span><span class="note">♪</span></button>
+
+<script>
+/* ===== 背景音乐开关 ===== */
+(function(){
+  var a = document.getElementById('bgm');
+  var b = document.getElementById('bgmBtn');
+  function set(on){
+    b.classList.toggle('playing', on);
+    b.setAttribute('aria-label', on ? '暂停音乐' : '播放圣诞音乐');
+    b.querySelector('.note').textContent = on ? '♫' : '♪';
+  }
+  b.addEventListener('click', function(){
+    if (a.paused){ a.play().then(function(){ set(true); }).catch(function(){ set(false); }); }
+    else { a.pause(); set(false); }
+  });
+  a.addEventListener('play', function(){ set(true); });
+  a.addEventListener('pause', function(){ set(false); });
 })();
 </script>
 </body>
