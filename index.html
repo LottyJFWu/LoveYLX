@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小吴 &amp; 小圆宝 · 圣诞快乐</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600&family=Great+Vibes&display=swap">
+<style>
+  :root{
+    --ink:#06131f;
+    --gold:#f0c987;
+    --gold-soft:#ffe6bd;
+    --warm:#ffb763;
+    --paper:#fdf7ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ink);
+    color:#eaf2f8;
+    font-family:"Noto Serif SC","Songti SC",serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  /* ===== 视图一：雪夜圣诞树 ===== */
+  .hero{
+    position:relative;
+    height:100svh;
+    min-height:560px;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .photo{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 42%;
+    transform:scale(1.06);
+    animation:kenburns 26s ease-in-out infinite alternate;
+    will-change:transform;
+  }
+  @keyframes kenburns{
+    from{transform:scale(1.04) translate3d(0,0,0);}
+    to{transform:scale(1.13) translate3d(0,-1.2%,0);}
+  }
+  .veil{
+    position:absolute;
+    inset:0;
+    background:
+      linear-gradient(to bottom, rgba(4,13,22,.72) 0%, rgba(4,13,22,.18) 26%, rgba(4,13,22,.04) 46%, rgba(4,13,22,.3) 70%, rgba(4,13,22,.94) 100%),
+      radial-gradient(120% 70% at 50% 88%, rgba(255,168,80,.22), rgba(255,168,80,0) 62%);
+    pointer-events:none;
+  }
+  #snow{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+  }
+  .bokeh{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    mix-blend-mode:screen;
+  }
+  .bokeh i{
+    position:absolute;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(255,214,150,.95) 0%, rgba(255,190,110,.45) 38%, rgba(255,180,90,0) 70%);
+    opacity:0;
+    animation:twinkle var(--dur) ease-in-out var(--delay) infinite;
+    will-change:opacity,transform;
+  }
+  .bokeh i.cool{
+    background:radial-gradient(circle, rgba(206,236,255,.9) 0%, rgba(150,200,240,.35) 40%, rgba(140,190,235,0) 70%);
+  }
+  @keyframes twinkle{
+    0%,100%{opacity:0;transform:scale(.7);}
+    45%{opacity:.85;transform:scale(1);}
+    70%{opacity:.25;transform:scale(.92);}
+  }
+
+  .hero-copy{
+    position:absolute;
+    left:0;right:0;
+    top:0;
+    padding:clamp(56px,11vh,120px) 24px 0;
+    text-align:center;
+    z-index:3;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:clamp(10px,2.6vw,12px);
+    letter-spacing:.55em;
+    text-indent:.55em;
+    color:rgba(255,236,210,.78);
+    animation:rise 1.4s ease .2s both;
+  }
+  .eyebrow::before,.eyebrow::after{
+    content:"";
+    display:inline-block;
+    width:clamp(18px,7vw,42px);
+    height:1px;
+    vertical-align:middle;
+    margin:0 14px;
+    background:linear-gradient(90deg,transparent,rgba(240,201,135,.7),transparent);
+  }
+  h1{
+    margin-top:22px;
+    font-size:clamp(30px,8.4vw,62px);
+    font-weight:400;
+    letter-spacing:.14em;
+    text-indent:.14em;
+    color:#fff;
+    text-shadow:0 0 32px rgba(255,190,120,.45),0 2px 18px rgba(0,0,0,.6);
+    animation:rise 1.6s cubic-bezier(.2,.7,.3,1) .4s both;
+  }
+  h1 em{
+    font-style:normal;
+    color:var(--gold-soft);
+    padding:0 .08em;
+  }
+  .script{
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(30px,9vw,58px);
+    line-height:1.1;
+    color:var(--gold);
+    margin-top:14px;
+    text-shadow:0 0 26px rgba(255,180,90,.5);
+    animation:rise 1.6s cubic-bezier(.2,.7,.3,1) .62s both;
+  }
+  .hero-line{
+    position:absolute;
+    left:0;right:0;
+    bottom:clamp(74px,13vh,120px);
+    padding:0 28px;
+    text-align:center;
+    z-index:3;
+    font-size:clamp(13px,3.4vw,16px);
+    font-weight:300;
+    letter-spacing:.16em;
+    color:rgba(255,246,235,.86);
+    text-shadow:0 2px 12px rgba(0,0,0,.7);
+    animation:rise 1.6s ease 1s both;
+  }
+  @keyframes rise{
+    from{opacity:0;transform:translateY(18px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  .scroll-hint{
+    position:absolute;
+    left:50%;
+    bottom:clamp(22px,4vh,40px);
+    transform:translateX(-50%);
+    z-index:3;
+    width:22px;height:36px;
+    border:1px solid rgba(255,244,230,.4);
+    border-radius:12px;
+    animation:rise 1.4s ease 1.4s both;
+  }
+  .scroll-hint span{
+    position:absolute;
+    left:50%;top:8px;
+    width:3px;height:7px;
+    margin-left:-1.5px;
+    border-radius:2px;
+    background:rgba(255,244,230,.85);
+    animation:drop 2s ease-in-out infinite;
+  }
+  @keyframes drop{
+    0%,100%{transform:translateY(0);opacity:.9;}
+    50%{transform:translateY(12px);opacity:.15;}
+  }
+
+  /* ===== 视图二：信与二维码 ===== */
+  .letter{
+    position:relative;
+    padding:clamp(64px,11vh,120px) 24px clamp(60px,9vh,110px);
+    background:
+      radial-gradient(90% 55% at 50% -10%, rgba(255,176,100,.16), rgba(6,19,31,0) 60%),
+      radial-gradient(70% 50% at 80% 100%, rgba(120,170,220,.12), rgba(6,19,31,0) 60%),
+      linear-gradient(180deg, #06131f 0%, #081a28 46%, #050f19 100%);
+    overflow:hidden;
+  }
+  .letter::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.7), transparent),
+      radial-gradient(1.4px 1.4px at 78% 26%, rgba(255,255,255,.55), transparent),
+      radial-gradient(1.8px 1.8px at 32% 62%, rgba(255,255,255,.5), transparent),
+      radial-gradient(1.3px 1.3px at 88% 74%, rgba(255,255,255,.6), transparent),
+      radial-gradient(1.5px 1.5px at 58% 88%, rgba(255,255,255,.45), transparent);
+    opacity:.7;
+    pointer-events:none;
+  }
+  .inner{
+    position:relative;
+    max-width:620px;
+    margin:0 auto;
+    text-align:center;
+  }
+  .mini-script{
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(26px,7vw,38px);
+    color:rgba(240,201,135,.92);
+  }
+  .letter p.body{
+    margin-top:20px;
+    font-size:clamp(14px,3.7vw,17px);
+    font-weight:300;
+    line-height:2.1;
+    letter-spacing:.08em;
+    color:rgba(232,242,250,.82);
+  }
+  .divider{
+    margin:clamp(36px,7vh,58px) auto 0;
+    width:1px;
+    height:clamp(38px,7vh,58px);
+    background:linear-gradient(180deg,rgba(240,201,135,.55),rgba(240,201,135,0));
+  }
+
+  .qr-card{
+    position:relative;
+    margin:clamp(30px,5vh,46px) auto 0;
+    width:min(340px,88vw);
+    padding:26px 22px 24px;
+    border-radius:26px;
+    background:linear-gradient(160deg, rgba(255,238,214,.14), rgba(255,238,214,.05));
+    border:1px solid rgba(255,231,200,.24);
+    box-shadow:0 26px 60px -22px rgba(0,0,0,.85), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+  }
+  .qr-card::after{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:28px;
+    background:radial-gradient(60% 60% at 50% 40%, rgba(255,190,110,.28), transparent 70%);
+    opacity:.6;
+    filter:blur(14px);
+    z-index:-1;
+    animation:breathe 5.5s ease-in-out infinite;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.35;transform:scale(.98);}
+    50%{opacity:.8;transform:scale(1.03);}
+  }
+  .qr-box{
+    position:relative;
+    width:min(232px,62vw);
+    margin:0 auto;
+    aspect-ratio:1/1;
+    padding:14px;
+    background:var(--paper);
+    border-radius:16px;
+    box-shadow:0 10px 30px -12px rgba(0,0,0,.8), inset 0 0 0 1px rgba(11,34,51,.08);
+  }
+  .qr-box svg{
+    display:block;
+    width:100%;
+    height:100%;
+  }
+  .qr-box svg .qrline{stroke-linecap:square;}
+  .qr-caption{
+    margin-top:18px;
+    display:block;
+    font-size:clamp(12px,3.2vw,14px);
+    font-weight:300;
+    letter-spacing:.2em;
+    color:rgba(255,236,210,.85);
+  }
+  .qr-sub{
+    margin-top:8px;
+    display:block;
+    font-size:clamp(10px,2.7vw,11px);
+    letter-spacing:.28em;
+    color:rgba(255,236,210,.42);
+  }
+
+  .sign{
+    margin-top:clamp(38px,7vh,60px);
+    font-family:"Great Vibes",cursive;
+    font-size:clamp(24px,6vw,32px);
+    color:rgba(240,201,135,.9);
+  }
+  .foot{
+    margin-top:clamp(30px,5vh,44px);
+    font-size:10px;
+    letter-spacing:.42em;
+    text-indent:.42em;
+    color:rgba(200,225,240,.3);
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(26px);
+    transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.7,.3,1);
+  }
+  .reveal.in{
+    opacity:1;
+    transform:none;
+  }
+  @media (prefers-reduced-motion: reduce){
+    .photo,.bokeh i,.qr-card::after{animation:none;}
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 视图一：雪夜圣诞树 ===== -->
+<header class="hero">
+  <img class="photo" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/V0aabSsHio7ba9xgGpgcZ1Yanif" alt="雪夜里的圣诞树，树下相拥的小吴和小圆宝">
+  <div class="veil"></div>
+  <canvas id="snow"></canvas>
+  <div class="bokeh" id="bokeh"></div>
+
+  <div class="hero-copy">
+    <span class="eyebrow">2026 · 冬至后的第一场雪</span>
+    <h1>小吴<em>❤</em>小圆宝</h1>
+    <div class="script">Merry Christmas</div>
+  </div>
+
+  <div class="hero-line"><span>雪落了整夜，我只想这样抱着你。</span></div>
+  <div class="scroll-hint"><span></span></div>
+</header>
+
+<!-- ===== 视图二：信与二维码 ===== -->
+<main class="letter">
+  <div class="inner">
+    <div class="mini-script reveal">To my 小圆宝</div>
+    <p class="body reveal">
+      树上的灯是替星星亮的，<br>
+      雪是替你落下来的温柔。<br>
+      今年圣诞，我站在你身后，把你整个人圈进怀里，<br>
+      像是把整个冬天都抱住了。
+    </p>
+
+    <div class="divider reveal"></div>
+
+    <div class="qr-card reveal">
+      <div class="qr-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 47" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" class="qr-svg"><path class="qrline" stroke="#0b2233" d="M1 1.5h7m1 0h2m3 0h2m3 0h2m1 0h1m1 0h1m1 0h1m2 0h2m3 0h1m2 0h1m1 0h7m-45 1h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h4m2 0h5m1 0h1m6 0h1m2 0h1m5 0h1m-45 1h1m1 0h3m1 0h1m2 0h1m2 0h2m3 0h2m1 0h2m1 0h2m2 0h4m1 0h1m2 0h1m2 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h2m2 0h1m1 0h2m1 0h2m1 0h4m1 0h1m1 0h1m1 0h5m1 0h2m1 0h1m1 0h3m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h1m1 0h1m2 0h2m5 0h5m2 0h3m2 0h1m1 0h3m1 0h1m1 0h3m1 0h1m-45 1h1m5 0h1m1 0h1m2 0h3m4 0h3m3 0h2m1 0h1m3 0h1m6 0h1m5 0h1m-45 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-37 1h2m1 0h2m1 0h7m3 0h3m1 0h2m-30 1h1m3 0h1m1 0h3m1 0h3m1 0h2m2 0h1m1 0h5m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h5m2 0h1m-44 1h2m1 0h1m4 0h1m2 0h1m1 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m4 0h1m-43 1h1m2 0h4m2 0h1m1 0h1m2 0h1m1 0h3m2 0h4m4 0h5m2 0h5m1 0h1m1 0h1m-44 1h2m5 0h4m1 0h1m1 0h3m2 0h2m1 0h1m1 0h2m5 0h3m1 0h1m2 0h1m3 0h1m-43 1h1m1 0h4m2 0h1m3 0h14m1 0h1m2 0h1m2 0h2m3 0h3m2 0h1m-43 1h1m2 0h1m3 0h2m1 0h2m1 0h1m1 0h1m1 0h4m5 0h1m7 0h3m3 0h2m-43 1h4m1 0h2m1 0h1m3 0h2m7 0h1m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h1m2 0h1m2 0h1m-45 1h1m1 0h1m1 0h1m7 0h1m1 0h2m1 0h2m1 0h2m2 0h2m2 0h1m6 0h1m1 0h1m1 0h1m2 0h1m-43 1h2m3 0h2m1 0h5m3 0h2m2 0h1m1 0h2m1 0h2m1 0h4m3 0h6m3 0h1m-42 1h1m1 0h1m4 0h5m1 0h1m3 0h1m6 0h2m2 0h2m1 0h1m2 0h1m5 0h1m-44 1h3m1 0h1m1 0h3m1 0h3m2 0h2m1 0h4m2 0h1m1 0h1m1 0h1m4 0h7m4 0h1m-45 1h2m9 0h1m4 0h2m2 0h1m1 0h1m2 0h1m1 0h2m2 0h1m1 0h3m2 0h1m3 0h2m-44 1h1m2 0h9m1 0h1m1 0h1m1 0h1m1 0h6m3 0h4m1 0h2m1 0h5m-39 1h3m3 0h3m1 0h3m4 0h2m3 0h2m1 0h1m6 0h3m3 0h1m1 0h1m-43 1h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h4m1 0h2m1 0h1m1 0h2m1 0h1m3 0h2m3 0h1m1 0h1m1 0h2m1 0h1m-44 1h1m1 0h1m1 0h1m3 0h1m3 0h3m1 0h2m2 0h1m3 0h1m1 0h2m3 0h2m1 0h1m1 0h1m3 0h4m-43 1h2m1 0h6m1 0h1m1 0h4m1 0h8m2 0h4m3 0h6m1 0h2m-43 1h1m1 0h1m1 0h1m2 0h1m1 0h3m1 0h3m1 0h2m1 0h2m1 0h1m1 0h2m4 0h1m5 0h2m1 0h3m-40 1h1m1 0h1m1 0h1m1 0h3m2 0h2m4 0h1m2 0h1m3 0h1m2 0h1m1 0h1m4 0h1m1 0h2m1 0h2m-43 1h2m1 0h1m1 0h2m4 0h1m3 0h1m3 0h1m3 0h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m-44 1h3m3 0h2m1 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h4m2 0h1m1 0h2m2 0h2m2 0h2m3 0h1m-44 1h3m4 0h1m1 0h4m6 0h7m2 0h1m3 0h1m4 0h2m1 0h4m-42 1h1m3 0h1m1 0h4m1 0h1m2 0h2m1 0h3m1 0h2m3 0h1m1 0h1m1 0h5m3 0h1m3 0h1m-44 1h1m2 0h1m4 0h2m1 0h1m1 0h4m1 0h1m1 0h2m1 0h2m1 0h1m2 0h3m5 0h1m1 0h4m-43 1h1m1 0h1m2 0h1m2 0h1m5 0h6m1 0h1m1 0h2m1 0h2m1 0h2m4 0h3m2 0h1m2 0h1m-43 1h1m1 0h1m2 0h2m1 0h1m1 0h3m2 0h1m4 0h1m1 0h2m2 0h1m3 0h1m2 0h4m1 0h2m-38 1h1m1 0h2m2 0h2m2 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h1m1 0h3m3 0h2m1 0h1m1 0h1m-44 1h4m4 0h1m1 0h4m1 0h1m1 0h2m1 0h7m2 0h5m1 0h3m2 0h2m-43 1h1m2 0h2m1 0h2m1 0h2m1 0h1m1 0h1m5 0h5m1 0h3m1 0h2m1 0h9m2 0h1m-37 1h1m1 0h3m2 0h3m1 0h2m3 0h2m5 0h4m1 0h1m3 0h2m1 0h1m-44 1h7m1 0h3m2 0h1m1 0h1m3 0h2m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2m-44 1h1m5 0h1m2 0h5m1 0h2m2 0h2m3 0h4m1 0h1m2 0h5m3 0h1m1 0h1m1 0h1m-45 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h5m1 0h5m1 0h3m1 0h1m5 0h5m2 0h2m-45 1h1m1 0h3m1 0h1m4 0h1m2 0h2m2 0h1m1 0h4m2 0h1m1 0h1m2 0h1m1 0h3m1 0h1m3 0h1m-42 1h1m1 0h3m1 0h1m3 0h1m1 0h1m2 0h1m1 0h2m2 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h3m1 0h1m3 0h1m-44 1h1m5 0h1m2 0h5m2 0h1m3 0h2m4 0h2m4 0h2m2 0h1m1 0h2m-40 1h7m1 0h1m2 0h1m2 0h1m1 0h2m1 0h3m3 0h5m4 0h1m1 0h5m3 0h1"/></svg>
+
+      </div>
+      <span class="qr-caption">扫一扫 · 收下这句话</span>
+      <span class="qr-sub">扫描后即可看到</span>
+    </div>
+
+    <div class="sign reveal">— 小吴</div>
+    <div class="foot reveal">MERRY CHRISTMAS · 2026</div>
+  </div>
+</main>
+
+<script>
+/* ===== 飘雪（canvas） ===== */
+(function(){
+  var c = document.getElementById('snow');
+  var ctx = c.getContext('2d');
+  var W = 0, H = 0, dpr = 1, flakes = [], raf = null;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function build(){
+    var area = W * H;
+    var count = Math.min(240, Math.max(70, Math.round(area / 9000)));
+    flakes = [];
+    for (var i = 0; i < count; i++){
+      var depth = Math.random();
+      flakes.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: 0.7 + depth * 2.4,
+        vy: 0.22 + depth * 1.05,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: 0.25 + depth * 0.6,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.006 + Math.random() * 0.012
+      });
+    }
+  }
+
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = Math.round(W * dpr);
+    c.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    build();
+  }
+
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    var t = performance.now();
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.ph += f.sp;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.ph) * 0.55;
+      if (f.y > H + 6){ f.y = -8; f.x = Math.random() * W; }
+      if (f.x > W + 8) f.x = -8;
+      if (f.x < -8) f.x = W + 8;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a.toFixed(3) + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(tick);
+  }
+
+  window.addEventListener('resize', resize);
+  resize();
+  if (!reduce) tick();
+})();
+
+/* ===== 暖光呼吸光斑 ===== */
+(function(){
+  var box = document.getElementById('bokeh');
+  var n = 22;
+  for (var i = 0; i < n; i++){
+    var d = document.createElement('i');
+    var size = 6 + Math.random() * 54;
+    d.style.width = size + 'px';
+    d.style.height = size + 'px';
+    d.style.left = (Math.random() * 100) + '%';
+    d.style.top = (Math.random() * 82) + '%';
+    d.style.setProperty('--dur', (3.2 + Math.random() * 5) + 's');
+    d.style.setProperty('--delay', (Math.random() * 6) + 's');
+    if (Math.random() > 0.72) d.className = 'cool';
+    box.appendChild(d);
+  }
+})();
+
+/* ===== 滚动渐显 ===== */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)){
+    for (var i = 0; i < els.length; i++) els[i].classList.add('in');
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
+  for (var j = 0; j < els.length; j++){
+    els[j].style.transitionDelay = (j * 0.08) + 's';
+    io.observe(els[j]);
+  }
+})();
+</script>
+</body>
+</html>
